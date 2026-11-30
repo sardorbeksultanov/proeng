@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статья — ProENG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/clean.css">
+  <link rel="stylesheet" href="css/variant.css">
+</head>
+<body data-page="blog">
+  <header id="site-header"></header>
+  <main class="page">
+    <div class="wrap">
+      <section class="sec" id="article"><p class="empty" data-i18n="loading"></p></section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    window.addEventListener("hashchange", () => location.reload());
+    document.addEventListener("DOMContentLoaded", async () => {
+      const box = document.getElementById("article"), e = PE.esc, I = PE.ICON;
+      const id = new URLSearchParams(location.search).get("id") || decodeURIComponent(location.hash.slice(1));
+      try {
+        const list = await PE.getJSON("content/articles.json");
+        const a = list.find((x) => x.id === id);
+        if (!a) throw new Error("not found");
+        // Статья на выбранном языке; если перевода нет — русская версия
+        const body = await PE.getText(`content/articles/${LANG}/${a.file}`).catch(() => PE.getText(`content/articles/ru/${a.file}`));
+        document.title = L(a.title) + " — ProENG";
+        box.innerHTML = `<a class="btn-line" href="blog.html">${I.back} ${e(t("back_to_feed"))}</a>
+          <article class="sheet" style="margin-top:var(--cell)">
+            <span class="marg date">${PE.fmtDate(a.date)}</span>
+            <div class="sheet-meta"><span class="tag tag-${e(a.category.toLowerCase())}">${e(a.category)}</span><span>${t("min_read", { n: a.readTime })}</span></div>
+            <h1>${e(L(a.title))}</h1>
+            <div class="prose">${PE.md(body)}</div>
+          </article>
+          <div class="strip"><div><h3>${e(t("cta_h"))}</h3><p>${e(t("cta_p"))}</p></div>
+            <div class="actions"><a class="btn btn-paper" href="tests.html">${e(t("nav_tests"))}</a>
+            <a class="btn" href="${PE.contactUrl()}">${e(t("nav_cta"))} ${I.arrow}</a></div></div>`;
+      } catch (err) {
+        box.innerHTML = `<p class="empty">${e(t("article_missing"))}</p><a class="btn-line" href="blog.html">${I.back} ${e(t("back_to_feed"))}</a>`;
+      }
+    });
+  </script>
+</body>
+</html>

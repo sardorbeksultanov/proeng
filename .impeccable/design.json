@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T05:11:07.992158Z",
+  "title": "Design System: ProENG",
+  "extensions": {
+    "colorMeta": {
+      "cover-green": {
+        "role": "primary",
+        "displayName": "Notebook Cover Green"
+      },
+      "teacher-red": {
+        "role": "secondary",
+        "displayName": "Teacher's Red Pen"
+      },
+      "student-ink": {
+        "role": "tertiary",
+        "displayName": "Ballpoint Ink"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Squared Paper"
+      }
+    },
+    "typographyMeta": {
+      "stamp": {
+        "displayName": "Cover Stamp",
+        "purpose": "Headings, titles, timer."
+      },
+      "body": {
+        "displayName": "Print",
+        "purpose": "Running text and controls."
+      },
+      "student-hand": {
+        "displayName": "Student's Hand",
+        "purpose": "Student text and margin dates."
+      },
+      "teacher-hand": {
+        "displayName": "Teacher's Hand",
+        "purpose": "Corrections, notes, grades."
+      }
+    },
+    "shadows": [
+      {
+        "name": "laid-on",
+        "value": "0 12px 32px rgba(20,22,29,.12), 0 1px 3px rgba(20,22,29,.1)",
+        "purpose": "Sheets and photos laid on the notebook."
+      }
+    ],
+    "motion": [
+      {
+        "name": "pen",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The red pen writing a mark; hover arrows."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The action that leads to the teacher.",
+      "html": "<button class=\"ds-btn\">Записаться на разбор</button>",
+      "css": ".ds-btn{background:#d81f2d;color:#fff;font:600 1rem/1 'Golos Text',sans-serif;padding:.95em 1.4em;border:0;border-radius:4px}.ds-btn:hover{background:#ad1421}"
+    },
+    {
+      "name": "Name Plate",
+      "kind": "custom",
+      "refersTo": "name-plate",
+      "description": "The label on the cover.",
+      "html": "<span class=\"ds-plate\">Pro<b>ENG</b></span>",
+      "css": ".ds-plate{font:800 1.75rem/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;background:#fff;color:#14161d;padding:.18em .55em .12em;border-radius:2px}.ds-plate b{color:#d81f2d}"
+    },
+    {
+      "name": "Circled Grade",
+      "kind": "custom",
+      "description": "A result written by the teacher.",
+      "html": "<span class=\"ds-grade\">7.5</span>",
+      "css": ".ds-grade{display:inline-grid;place-items:center;min-width:2.3em;padding:.12em .45em .2em;font:400 1.9rem/1 'Marck Script',cursive;color:#d81f2d;border:2px solid #d81f2d;border-radius:50%;transform:rotate(-5deg)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked Notebook",
+    "overview": "A student's squared notebook the teacher has already marked. Printed matter, the student's ink and the teacher's red pen are three separate voices.",
+    "keyCharacteristics": [
+      "Cell grid with a red margin line",
+      "Green cover fields",
+      "Red-pen corrections and circled grades",
+      "Ruled rows instead of cards"
+    ],
+    "rules": [
+      {
+        "name": "The Pen Rule",
+        "body": "Red is only what the teacher writes or what leads to the teacher.",
+        "section": "colors"
+      },
+      {
+        "name": "One Hand Per Person",
+        "body": "Handwriting never sets interface copy.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Keep every block on the cell grid",
+      "Put side information in the margin"
+    ],
+    "donts": [
+      "No cream paper or serif display",
+      "No handwriting on controls",
+      "No notebook grid on exam panes"
+    ]
+  }
+}

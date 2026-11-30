@@ -1,0 +1,53 @@
+[
+  {
+    "id": "pie-chart-task-1",
+    "category": "Writing",
+    "date": "2026-11-17",
+    "readTime": 6,
+    "file": "pie-chart-task-1.md",
+    "title": {
+      "ru": "Как писать Pie chart в IELTS Writing Task 1",
+      "uz": "IELTS Writing Task 1 da Pie chart qanday yoziladi",
+      "en": "How to write a pie chart answer in IELTS Writing Task 1"
+    },
+    "excerpt": {
+      "ru": "Структура из четырёх абзацев, как выбрать главное для overview и какие фразы использовать для долей и сравнений.",
+      "uz": "To‘rt abzatsli tuzilma, overview uchun asosiy narsani tanlash va ulushlar hamda taqqoslash uchun iboralar.",
+      "en": "A four-paragraph structure, how to choose what goes in the overview, and phrases for shares and comparisons."
+    }
+  },
+  {
+    "id": "true-false-not-given",
+    "category": "Reading",
+    "date": "2026-11-12",
+    "readTime": 5,
+    "file": "true-false-not-given.md",
+    "title": {
+      "ru": "True / False / Not Given: как перестать путать False и Not Given",
+      "uz": "True / False / Not Given: False va Not Given ni adashtirmaslik",
+      "en": "True / False / Not Given: how to stop confusing False and Not Given"
+    },
+    "excerpt": {
+      "ru": "Простой тест из одного вопроса, который помогает отличить противоречие от отсутствия информации.",
+      "uz": "Ziddiyatni ma’lumot yo‘qligidan ajratishga yordam beradigan bitta savolli oddiy test.",
+      "en": "A one-question test that separates a contradiction from missing information."
+    }
+  },
+  {
+    "id": "speaking-part-2",
+    "category": "Speaking",
+    "date": "2026-11-05",
+    "readTime": 4,
+    "file": "speaking-part-2.md",
+    "title": {
+      "ru": "Speaking Part 2: как говорить две минуты без пауз",
+      "uz": "Speaking Part 2: ikki daqiqa to‘xtamasdan qanday gapirish mumkin",
+      "en": "Speaking Part 2: how to talk for two minutes without stalling"
+    },
+    "excerpt": {
+      "ru": "Как использовать минуту на подготовку и построить ответ по карточке, чтобы хватило и идей, и времени.",
+      "uz": "Tayyorgarlik daqiqasidan qanday foydalanish va kartochka bo‘yicha javobni qanday qurish kerak.",
+      "en": "How to use the preparation minute and build an answer from the cue card so that you run out of neither ideas nor time."
+    }
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "id": "reading-demo-1",
+  "title": "Academic Reading: Full Test 1",
+  "type": "reading",
+  "duration": 60,
+  "instructions": {
+    "ru": "Полный Reading: три текста, 40 вопросов, 60 минут. На каждый текст рекомендуется тратить около 20 минут.\n\n- Текст находится слева, вопросы справа; тексты переключаются вкладками.\n- Внизу находится навигация по вопросам.\n- Когда время закончится, тест завершится автоматически.",
+    "uz": "To‘liq Reading: uchta matn, 40 ta savol, 60 daqiqa. Har bir matnga taxminan 20 daqiqa sarflash tavsiya etiladi.\n\n- Matn chapda, savollar o‘ngda; matnlar yorliqlar orqali almashtiriladi.\n- Pastda savollar bo‘yicha navigatsiya bor.\n- Vaqt tugaganda test avtomatik yakunlanadi.",
+    "en": "A full Reading paper: three passages, 40 questions, 60 minutes. Spend about 20 minutes on each passage.\n\n- The passage is on the left and the questions on the right; switch passages with the tabs.\n- Question navigation is at the bottom.\n- When the time runs out, the test ends automatically."
+  },
+  "parts": [
+    {
+      "title": "Passage 1",
+      "heading": "The Paper of Samarkand",
+      "passage": "**A** For several centuries, some of the most sought-after paper in the world came not from China, where the material was invented, but from Samarkand, a trading city in Central Asia. According to a widely repeated account, the craft arrived in the eighth century, when papermakers from the east were brought to the city after a battle near the Talas River in 751. Historians now treat this story with caution, pointing out that paper had probably been traded along the Silk Road well before that date. What is not disputed is that Samarkand soon became a major centre of production.\n\n**B** The city's advantage lay partly in its raw material. Local craftsmen used the inner bark of mulberry trees, which grew in abundance because the same trees fed the region's silkworms. The bark was boiled for hours, beaten into pulp with wooden hammers driven by water wheels, and then spread on fine screens to dry. Finally, each sheet was polished by hand with a smooth stone or shell. This last step gave the paper a glossy surface that absorbed very little ink, which meant that calligraphers could write on both sides without the text showing through.\n\n**C** Durability was the paper's other selling point. Fibres of mulberry bark are long and strong, and the finished sheets resisted both insects and moisture. Many manuscripts copied on Samarkand paper a thousand years ago remain readable today, whereas cheaper papers of later periods have often crumbled. Demand was correspondingly high: the paper was exported west to Persia and the Arab world, and knowledge of the technique gradually travelled with it, eventually reaching Europe.\n\n**D** The industry did not last. From the eighteenth century onwards, political instability disrupted trade, and in the nineteenth century factory-made paper from Russia, far cheaper than the handmade product, flooded local markets. Workshop after workshop closed, and by the early twentieth century the method survived only in written descriptions.\n\n**E** Its revival began in the 1990s, when a group of local craftsmen set out to reconstruct the process from historical sources and a great deal of trial and error. They built a small water-powered mill in the village of Konigil, just outside the city. Today the workshop produces paper in limited quantities, mostly for artists, restorers of old manuscripts and visitors, who can watch every stage of the work. It will never again supply an empire, but it has ensured that the skill is no longer merely a matter of record.",
+      "groups": [
+        {
+          "type": "tfng",
+          "instruction": "**Questions 1–6**\n\nDo the following statements agree with the information given in the passage? Choose **TRUE** if the statement agrees with the information, **FALSE** if the statement contradicts the information, or **NOT GIVEN** if there is no information on this.",
+          "questions": [
+            {
+              "n": 1,
+              "text": "Paper was first invented in Samarkand.",
+              "answer": "FALSE"
+            },
+            {
+              "n": 2,
+              "text": "Modern historians fully accept the traditional account of how papermaking reached Samarkand.",
+              "answer": "FALSE"
+            },
+            {
+              "n": 3,
+              "text": "Mulberry trees were common in the region because of silk production.",
+              "answer": "TRUE"
+            },
+            {
+              "n": 4,
+              "text": "Samarkand paper was more expensive than paper made in China.",
+              "answer": "NOT GIVEN"
+            },
+            {
+              "n": 5,
+              "text": "Calligraphers were able to use both sides of a sheet of Samarkand paper.",
+              "answer": "TRUE"
+            },
+            {
+              "n": 6,
+              "text": "Russian factory paper was of higher quality than Samarkand paper.",
+              "answer": "NOT GIVEN"
+            }
+          ]
+        },
+        {
+          "type": "gap",
+          "instruction": "**Questions 7–10**\n\nComplete the notes below. Choose **ONE WORD ONLY** from the passage for each answer.\n\n**How Samarkand paper was made**",
+          "questions": [
+            {
+              "n": 7,
+              "text": "Boiled bark was beaten using hammers powered by ____ wheels.",
+              "answer": "water"
+            },
+            {
+              "n": 8,
+              "text": "The pulp was left to dry on fine ____ .",
+              "answer": [
+                "screens",
+                "screen"
+              ]
+            },
+            {
+              "n": 9,
+              "text": "Each sheet was polished with a stone or a ____ .",
+              "answer": "shell"
+            },
+            {
+              "n": 10,
+              "text": "The glossy surface took in very little ____ .",
+              "answer": "ink"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "**Questions 11–13**\n\nChoose the correct letter, **A**, **B**, **C** or **D**.",
+          "questions": [
+            {
+              "n": 11,
+              "text": "According to paragraph C, Samarkand paper lasted well because",
+              "options": [
+                "A it was always stored in dry conditions.",
+                "B its fibres were long and strong.",
+                "C manuscripts were regularly recopied.",
+                "D it was treated with special chemicals."
+              ],
+              "answer": "B"
+            },
+            {
+              "n": 12,
+              "text": "What led to the decline of the industry in the nineteenth century?",
+              "options": [
+                "A a shortage of mulberry trees",
+                "B the loss of skilled craftsmen",
+                "C competition from cheaper factory paper",
+                "D a ban on exporting paper"
+              ],
+              "answer": "C"
+            },
+            {
+              "n": 13,
+              "text": "The writer's main point about the Konigil workshop is that it",
+              "options": [
+                "A earns large profits from tourism.",
+                "B has kept alive a skill that had almost disappeared.",
+                "C will soon produce paper on an industrial scale.",
+                "D relies on modern machinery."
+              ],
+              "answer": "B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Passage 2",
+      "heading": "Why We Forget — and How Not To",
+      "passage": "**A** In 1885 the German psychologist Hermann Ebbinghaus published the results of an unusual experiment in which he was both researcher and subject. He memorised lists of meaningless syllables and then tested himself at intervals to see how much he retained. The outcome, now known as the forgetting curve, showed that memory loss is steepest immediately after learning: most of what he lost disappeared within the first day, after which the decline slowed.\n\n**B** Ebbinghaus also noticed something that would prove more useful than the curve itself. When he reviewed a list on several separate occasions, he needed far less total study time to relearn it than when he repeated it many times in a single session. Later researchers named this the spacing effect, and it has since been confirmed with material ranging from vocabulary to surgical procedures.\n\n**C** Why should gaps help? One explanation is that retrieving a memory which has begun to fade requires effort, and that this effort is precisely what strengthens it. Reviewing something that is still fresh feels easy but changes little. This idea is supported by studies of the so-called testing effect. In a well-known experiment published in 2006, students who read a passage once and then tried to recall it remembered more a week later than students who had read it several times, even though the second group had felt more confident.\n\n**D** That misplaced confidence explains why poor methods remain popular. Rereading notes and highlighting text create a sense of familiarity that learners mistake for knowledge. Surveys of university students repeatedly find that the majority rely on these techniques, and that few test themselves except to check whether they are ready for an examination.\n\n**E** The practical lesson is straightforward, if not always welcome. Learners should spread their study over days or weeks, lengthen the intervals as the material becomes more secure, and close the book and attempt to recall rather than simply read again. Many language-learning applications now schedule reviews automatically on this principle. No software, however, can remove the discomfort of struggling to remember, and it is that discomfort which signals that learning is taking place.",
+      "groups": [
+        {
+          "type": "match",
+          "options": [
+            "i A discovery about how to distribute study time",
+            "ii Advice for putting research into practice",
+            "iii An early investigation into memory loss",
+            "iv Why effort makes memories stronger",
+            "v The limits of human memory capacity",
+            "vi Why ineffective habits persist",
+            "vii Criticism of Ebbinghaus's methods"
+          ],
+          "instruction": "**Questions 14–18**\n\nThe passage has five paragraphs, **A–E**. Choose the correct heading for each paragraph from the list of headings. There are more headings than paragraphs.",
+          "questions": [
+            {
+              "n": 14,
+              "text": "Paragraph A",
+              "answer": "iii An early investigation into memory loss"
+            },
+            {
+              "n": 15,
+              "text": "Paragraph B",
+              "answer": "i A discovery about how to distribute study time"
+            },
+            {
+              "n": 16,
+              "text": "Paragraph C",
+              "answer": "iv Why effort makes memories stronger"
+            },
+            {
+              "n": 17,
+              "text": "Paragraph D",
+              "answer": "vi Why ineffective habits persist"
+            },
+            {
+              "n": 18,
+              "text": "Paragraph E",
+              "answer": "ii Advice for putting research into practice"
+            }
+          ]
+        },
+        {
+          "type": "gap",
+          "instruction": "**Questions 19–22**\n\nComplete the sentences below. Choose **ONE WORD ONLY** from the passage for each answer.",
+          "questions": [
+            {
+              "n": 19,
+              "text": "Ebbinghaus learned lists of ____ that had no meaning.",
+              "answer": "syllables"
+            },
+            {
+              "n": 20,
+              "text": "Forgetting is fastest during the first ____ after learning.",
+              "answer": "day"
+            },
+            {
+              "n": 21,
+              "text": "In the 2006 study, the students who reread the text felt more ____ than the other group.",
+              "answer": "confident"
+            },
+            {
+              "n": 22,
+              "text": "Highlighting gives learners a feeling of ____ , which they confuse with knowledge.",
+              "answer": "familiarity"
+            }
+          ]
+        },
+        {
+          "type": "tfng",
+          "instruction": "**Questions 23–26**\n\nDo the following statements agree with the information given in the passage? Choose **TRUE**, **FALSE** or **NOT GIVEN**.",
+          "questions": [
+            {
+              "n": 23,
+              "text": "Ebbinghaus carried out his experiment on a group of volunteers.",
+              "answer": "FALSE"
+            },
+            {
+              "n": 24,
+              "text": "The students in the 2006 experiment were paid for taking part.",
+              "answer": "NOT GIVEN"
+            },
+            {
+              "n": 25,
+              "text": "Most university students regularly test themselves while they are studying.",
+              "answer": "FALSE"
+            },
+            {
+              "n": 26,
+              "text": "Some language-learning applications plan review sessions for the user.",
+              "answer": "TRUE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Passage 3",
+      "heading": "The Case for a Quieter City",
+      "passage": "**A** Noise is the form of pollution that cities take least seriously. Dirty air and contaminated water are measured, regulated and debated, while the constant roar of traffic is usually treated as the unavoidable price of urban life. This attitude, in my view, is a mistake. A growing body of medical research links long-term exposure to traffic noise with disturbed sleep, raised blood pressure and a higher risk of heart disease, and health authorities now count it among the leading environmental threats to health in Europe.\n\n**B** Part of the problem is that people believe they get used to noise. It is true that after a few weeks residents of a busy street stop consciously noticing the lorries outside. Their bodies, however, do not adapt so easily: studies of sleeping volunteers show that heart rate rises in response to passing vehicles even when the sleeper does not wake. What we have stopped hearing has not stopped affecting us.\n\n**C** Nor is the burden shared equally. Homes beside main roads, railway lines and airports are cheaper, and so they are occupied disproportionately by those with lower incomes, who are also less able to pay for double glazing or to move away. Quiet has become something that can be bought, and I find it hard to see how that can be defended.\n\n**D** Fortunately, the solutions are neither mysterious nor especially costly. Lower speed limits reduce noise at once, since at all but the lowest speeds most of the sound from a modern car comes from its tyres on the road rather than from its engine. For the same reason, electric vehicles, though welcome, will make less difference than many expect. Smoother road surfaces, rows of trees and buildings designed with bedrooms facing away from the street all help. Several European cities have gone further and drawn up maps of quiet areas which planners are required to protect.\n\n**E** Critics object that a silent city would be a dead one, and they have a point. Nobody wants to abolish the sound of markets, playgrounds or music drifting from a café; these are signs of life, and research suggests that people find them pleasant rather than stressful. The aim is not silence but choice: a city in which the sounds we hear are mostly those made by people rather than machines.",
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "**Questions 27–30**\n\nChoose the correct letter, **A**, **B**, **C** or **D**.",
+          "questions": [
+            {
+              "n": 27,
+              "text": "In paragraph A, the writer says that traffic noise is",
+              "options": [
+                "A measured more carefully than air pollution.",
+                "B generally accepted as a normal part of city life.",
+                "C less harmful than doctors once believed.",
+                "D mainly a problem outside Europe."
+              ],
+              "answer": "B"
+            },
+            {
+              "n": 28,
+              "text": "What point is made about the sleeping volunteers?",
+              "options": [
+                "A They woke up more often than expected.",
+                "B Their bodies reacted to noise although they stayed asleep.",
+                "C They slept better after a few weeks.",
+                "D They were unable to hear passing vehicles."
+              ],
+              "answer": "B"
+            },
+            {
+              "n": 29,
+              "text": "According to the writer, electric vehicles will have a limited effect on noise because",
+              "options": [
+                "A few people can afford them.",
+                "B they are heavier than other cars.",
+                "C the noise made by tyres will remain.",
+                "D their drivers tend to go faster."
+              ],
+              "answer": "C"
+            },
+            {
+              "n": 30,
+              "text": "What is the writer's attitude to the critics mentioned in paragraph E?",
+              "options": [
+                "A He rejects their view completely.",
+                "B He accepts part of their argument.",
+                "C He thinks they have misunderstood the research.",
+                "D He suggests they benefit from noise."
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "type": "ynng",
+          "instruction": "**Questions 31–35**\n\nDo the following statements agree with the views of the writer? Choose **YES** if the statement agrees with the views of the writer, **NO** if it contradicts them, or **NOT GIVEN** if it is impossible to say what the writer thinks about this.",
+          "questions": [
+            {
+              "n": 31,
+              "text": "Cities pay too little attention to noise compared with other kinds of pollution.",
+              "answer": "YES"
+            },
+            {
+              "n": 32,
+              "text": "The human body adjusts fully to noise over time.",
+              "answer": "NO"
+            },
+            {
+              "n": 33,
+              "text": "It is reasonable that quiet should be available mainly to those who can pay for it.",
+              "answer": "NO"
+            },
+            {
+              "n": 34,
+              "text": "Airports do more harm to health than busy roads.",
+              "answer": "NOT GIVEN"
+            },
+            {
+              "n": 35,
+              "text": "People generally enjoy hearing sounds such as markets and playgrounds.",
+              "answer": "YES"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "options": [
+            "speed",
+            "trees",
+            "tyres",
+            "engines",
+            "maps",
+            "bedrooms",
+            "income",
+            "windows"
+          ],
+          "instruction": "**Questions 36–40**\n\nComplete the summary of paragraph D using the list of words below.\n\n**Reducing noise in cities**",
+          "questions": [
+            {
+              "n": 36,
+              "text": "Noise falls immediately when the ____ of traffic is reduced.",
+              "answer": "speed"
+            },
+            {
+              "n": 37,
+              "text": "Most of the noise a car makes is produced by its ____ .",
+              "answer": "tyres"
+            },
+            {
+              "n": 38,
+              "text": "Planting ____ along streets is one useful measure.",
+              "answer": "trees"
+            },
+            {
+              "n": 39,
+              "text": "In well-designed buildings, ____ do not face the road.",
+              "answer": "bedrooms"
+            },
+            {
+              "n": 40,
+              "text": "Some cities have produced ____ showing quiet places that must be protected.",
+              "answer": "maps"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

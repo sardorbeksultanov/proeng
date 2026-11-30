@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Статьи по IELTS — ProENG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Golos+Text:wght@400;600;700&family=Marck+Script&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="blog">
+  <header id="site-header"></header>
+  <main class="page">
+    <div class="wrap">
+      <section class="sec">
+        <h1 class="h-page" data-i18n="blog_h"></h1>
+        <p class="lead" style="margin-top:var(--cell)" data-i18n="blog_lead"></p>
+        <div class="filters" id="filters"></div>
+        <div class="entries" id="feed"></div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let all = [], cat = "", q = "";
+      const feed = document.getElementById("feed"), filters = document.getElementById("filters"), e = PE.esc;
+      function draw() {
+        const list = all.filter((a) => (!cat || a.category === cat) && (!q || (L(a.title) + " " + L(a.excerpt)).toLowerCase().includes(q)));
+        feed.innerHTML = list.map(PE.entry).join("") || `<p class="empty">${e(t("nothing"))}</p>`;
+      }
+      PE.getJSON("content/articles.json").then((list) => {
+        all = list.sort((a, b) => b.date.localeCompare(a.date));
+        const cats = ["", ...new Set(all.map((a) => a.category))];
+        filters.innerHTML = cats.map((c) => `<button type="button" class="chip" data-cat="${e(c)}" aria-pressed="${c === cat}">${e(c || t("all"))}</button>`).join("") +
+          `<input class="search" id="search" type="search" data-i18n-ph="search_ph">`;
+        PE.applyI18n(filters);
+        filters.querySelectorAll(".chip").forEach((b) => (b.onclick = () => {
+          cat = b.dataset.cat; filters.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw();
+        }));
+        filters.querySelector(".search").oninput = (ev) => { q = ev.target.value.trim().toLowerCase(); draw(); };
+        draw();
+      }).catch(() => (feed.innerHTML = `<p class="empty">${e(t("load_fail"))}</p>`));
+    });
+  </script>
+</body>
+</html>

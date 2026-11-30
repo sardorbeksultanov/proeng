@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock-тесты IELTS — ProENG</title>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/clean.css">
+  <link rel="stylesheet" href="css/variant.css">
+</head>
+<body data-page="tests">
+  <header id="site-header"></header>
+  <main class="page">
+    <div class="wrap">
+      <section class="sec">
+        <h1 class="h-page" data-i18n="tests_page_h"></h1>
+        <p class="lead" style="margin:var(--cell) 0 calc(var(--cell) * 2)" data-i18n="tests_page_lead"></p>
+        <div id="list"></div>
+      </section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const box = document.getElementById("list");
+      PE.getJSON("content/tests.json").then((list) => (box.innerHTML = PE.testsTable(list)))
+        .catch(() => (box.innerHTML = `<p class="empty">${PE.esc(t("load_fail"))}</p>`));
+    });
+  </script>
+</body>
+</html>

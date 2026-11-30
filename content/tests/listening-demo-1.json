@@ -1,0 +1,96 @@
+{
+  "id": "listening-demo-1",
+  "title": "Listening: Library Introduction",
+  "type": "listening",
+  "duration": 8,
+  "instructions": {
+    "ru": "Вы услышите короткое выступление сотрудника библиотеки. Сначала прочитайте вопросы, затем включите запись.\n\n- В демо-тесте текст озвучивает голос вашего браузера.\n- На экзамене запись звучит **один раз**.",
+    "uz": "Siz kutubxona xodimining qisqa nutqini eshitasiz. Avval savollarni o‘qing, so‘ng yozuvni yoqing.\n\n- Demo testda matnni brauzeringiz ovozi o‘qiydi.\n- Imtihonda yozuv **bir marta** eshittiriladi.",
+    "en": "You will hear a short talk by a member of the library staff. Read the questions first, then start the recording.\n\n- In this demo the text is read by your browser's voice.\n- In the exam the recording is played **once**."
+  },
+  "parts": [
+    {
+      "title": "Part 1",
+      "heading": "Riverside Library — introduction for new members",
+      "passage": "Read the questions on the right before you start the recording.",
+      "transcript": "Good morning everyone, and welcome to Riverside Library. My name is Helen, and I'll give you a short introduction before you start using the building. The library is open from eight in the morning until nine in the evening on weekdays. On Saturdays we close earlier, at five o'clock, and we are closed on Sundays. To borrow books you will need a library card, which costs twelve pounds a year. Students can borrow up to six books at a time, and the loan period is three weeks. The quiet study area is on the second floor, next to the map collection. If you need a computer, you will find them on the ground floor, but please note that you must book one in advance at the information desk. Finally, we run a free workshop on research skills every Thursday afternoon. Places are limited, so do sign up early.",
+      "groups": [
+        {
+          "type": "gap",
+          "instruction": "**Questions 1–4**\n\nComplete the notes. Write **ONE WORD OR A NUMBER** for each answer.",
+          "questions": [
+            {
+              "n": 1,
+              "text": "Saturday closing time: ____ o'clock",
+              "answer": [
+                "five",
+                "5"
+              ]
+            },
+            {
+              "n": 2,
+              "text": "Annual cost of a library card: £ ____",
+              "answer": [
+                "12",
+                "twelve"
+              ]
+            },
+            {
+              "n": 3,
+              "text": "Maximum number of books for students: ____",
+              "answer": [
+                "six",
+                "6"
+              ]
+            },
+            {
+              "n": 4,
+              "text": "Loan period: ____ weeks",
+              "answer": [
+                "three",
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "**Questions 5–6**\n\nChoose the correct letter, **A**, **B** or **C**.",
+          "questions": [
+            {
+              "n": 5,
+              "text": "The quiet study area is on the",
+              "options": [
+                "A ground floor.",
+                "B first floor.",
+                "C second floor."
+              ],
+              "answer": "C"
+            },
+            {
+              "n": 6,
+              "text": "To use a computer, members must",
+              "options": [
+                "A show their library card.",
+                "B book in advance.",
+                "C pay a small fee."
+              ],
+              "answer": "B"
+            }
+          ]
+        },
+        {
+          "type": "gap",
+          "instruction": "**Question 7**\n\nWrite **ONE WORD ONLY**.",
+          "questions": [
+            {
+              "n": 7,
+              "text": "The research skills workshop takes place every ____ afternoon.",
+              "answer": "thursday"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

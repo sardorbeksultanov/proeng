@@ -1,0 +1,91 @@
+/* Общая «чистая» основа для вариантов quiet / live / app / story.
+   Подключается после style.css: убирает клетку, поля и рукописные шрифты,
+   добавляет отклик на нажатие и правила для телефона. Цвета и шрифты задаёт variant.css. */
+:root {
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --margin: transparent; --f-ink: var(--f-text); --f-pen: var(--f-text);
+  --red: var(--accent); --red-deep: var(--accent-deep); --ink: var(--accent);
+  --radius: 10px; --maxw: 1080px;
+}
+html { -webkit-tap-highlight-color: transparent; }
+button, .btn, .chip, .langs button { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+input, select, textarea { font-size: max(16px, 1em); }
+
+.page { background-image: none; }
+.wrap { width: min(100% - 32px, var(--maxw)); }
+.page > .wrap { padding-left: 0; }
+.page > .wrap::before { content: none; }
+.marg { position: static; width: auto; text-align: left; display: block; }
+.entry .date, .sheet .date { font: 500 .85rem/1 var(--f-text); color: var(--soft); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.hand-ink, .hand-pen { font: 600 .85rem/1 var(--f-text); color: var(--soft); }
+
+.stamp, h1, h2 { font-family: var(--f-stamp); text-transform: none; line-height: 1.05; letter-spacing: -.025em; font-weight: 600; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4.2rem); max-width: 17ch; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+h1.h-page { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+
+.cover { background: var(--paper); color: var(--print); border-bottom: 1px solid var(--rule-strong); }
+.plate { background: none; box-shadow: none; color: var(--print); padding: 0; text-transform: none; font: 700 1.4rem/1 var(--f-stamp); letter-spacing: -.03em; }
+.plate b { color: var(--accent); }
+.cover-nav a:hover, .cover-nav a[aria-current] { border-bottom-color: var(--print); }
+.langs { border-color: var(--rule-strong); border-radius: 8px; }
+.langs button { font: 600 .8rem/1 var(--f-text); letter-spacing: .02em; padding: .65em .75em; color: var(--print); }
+.langs button[aria-pressed="true"] { background: var(--print); color: var(--paper); }
+
+.btn { background: var(--accent); border-radius: var(--radius); transition: background-color .15s ease, transform .16s var(--ease-out); }
+.btn:active { transform: scale(.97); }
+.btn-line { color: var(--print); text-decoration-thickness: 1.5px; }
+.btn-paper { background: var(--paper); color: var(--print); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--accent-deep); }
+  .btn-line:hover, .entry:hover h3, .tt-link:hover strong { color: var(--accent); }
+  .langs button:hover { background: var(--rule); }
+  .langs button[aria-pressed="true"]:hover { background: var(--print); }
+  .btn-paper:hover { background: var(--rule); }
+}
+@media (hover: none) {
+  .btn:hover { background: var(--accent); }
+  .btn-line:hover, .entry:hover h3, .tt-link:hover strong { color: inherit; }
+}
+
+.entries { border-top: 1px solid var(--rule-strong); }
+.entry { background: none; }
+.tag { border-bottom: 0; font: 600 .78rem/1 var(--f-text); color: var(--accent); }
+.tt { background: none; border-top: 1px solid var(--rule-strong); }
+.grade-s { border: 0; transform: none; border-radius: 999px; background: var(--accent); color: #fff; font: 700 1.05rem/1 var(--f-text); padding: .5em .85em; }
+
+.photo { transform: none; box-shadow: none; padding: 0; border-radius: var(--radius); overflow: hidden; background: var(--rule); }
+.photo i { display: none; }
+.photo-empty { border: 0; font: 500 .9rem/1 var(--f-text); color: var(--soft); }
+.about-name { text-transform: none; font: 600 1.8rem/1.1 var(--f-stamp); letter-spacing: -.02em; }
+.about-text p { background: none; }
+.facts .ico { color: var(--accent); }
+
+.back { background: var(--print); color: var(--paper); border-top: 0; --green-deep: var(--paper); --green-shade: color-mix(in srgb, var(--paper) 24%, var(--print)); }
+.bandcard { border-width: 1px; border-radius: var(--radius); }
+.bandcard h3, .strip h3 { text-transform: none; font: 600 1.2rem/1.2 var(--f-stamp); letter-spacing: -.01em; }
+.bandcard td:last-child { font: 600 1.05rem/1 var(--f-text); }
+.foot { background: var(--print); color: var(--paper); border-top: 1px solid color-mix(in srgb, var(--paper) 24%, var(--print)); }
+.foot .plate { color: var(--paper); }
+
+.chip[aria-pressed="true"] { border-bottom-color: var(--accent); }
+.search { border-bottom-color: var(--print); }
+.sheet { box-shadow: none; border: 1px solid var(--rule-strong); border-radius: var(--radius); }
+.sheet h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.prose blockquote { font: 500 1.15rem/1.5 var(--f-text); color: var(--print); padding-left: 18px; border-left: 1px solid var(--print); }
+.prose blockquote::before { content: none; }
+.strip { background: var(--rule); color: var(--print); border-radius: var(--radius); }
+
+.exam-bar .title { text-transform: none; font: 600 1.1rem/1 var(--f-stamp); letter-spacing: -.01em; }
+.timer { font: 600 1.5rem/1 var(--f-text); }
+.part-tabs button { text-transform: none; font: 600 1rem/1 var(--f-text); }
+.part-tabs button.on { border-bottom-color: var(--accent); }
+.pane h2 { font-size: 1.5rem; }
+.exam-card { border-radius: var(--radius); }
+.exam-card h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.meta-row b, .score b { font: 600 1.9rem/1 var(--f-stamp); }
+.chart figcaption { font: 600 1.1rem/1 var(--f-text); }
+.grade { border: 0; transform: none; border-radius: var(--radius); background: var(--accent); color: #fff; font: 700 3rem/1 var(--f-stamp); padding: .2em .4em; }
+.q-nav button.done { background: var(--accent); border-color: var(--accent); }

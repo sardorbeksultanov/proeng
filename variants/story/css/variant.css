@@ -1,0 +1,69 @@
+/* Вариант «История в четыре экрана»: главная листается целыми экранами, на каждом одна фраза и одно действие. */
+:root {
+  --paper: #fff; --white: #fff; --rule: #efefef; --rule-strong: #d6d6d6;
+  --print: #0e0e10; --soft: #55555c; --accent: #1f3fff; --accent-deep: #1730cc;
+  --yellow: #ffd60a; --blue: #1f3fff;
+  --f-stamp: "Unbounded", system-ui, sans-serif; --f-text: "Golos Text", system-ui, sans-serif;
+  --cell: 26px; --radius: 999px;
+}
+h1, h2 { font-weight: 700; letter-spacing: -.03em; line-height: 1.02; }
+.plate { font-size: 1.1rem; letter-spacing: -.02em; }
+.sec h2, .sec-head h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.about-name { font-size: 1.4rem; }
+.bandcard, .sheet, .strip, .exam-card, .photo, .grade { border-radius: 16px; }
+
+/* Четыре экрана */
+.story { scroll-snap-type: y proximity; }
+.scr { position: relative; min-height: 100vh; min-height: 100svh; scroll-snap-align: start; display: grid; align-items: center; padding-block: calc(var(--cell) * 4) calc(var(--cell) * 3); background: var(--bg); color: var(--fg); }
+.scr-in { width: min(100% - 40px, 1040px); margin-inline: auto; }
+.scr h1, .scr h2 { font-size: clamp(2.1rem, 6.6vw, 5.2rem); max-width: 13ch; text-wrap: balance; }
+.scr p { margin-top: calc(var(--cell) * 1.2); font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 40ch; color: var(--fg2); }
+.scr .actions { margin-top: calc(var(--cell) * 1.6); }
+.s1 { --bg: var(--print); --fg: #fff; --fg2: #c4c4cc; }
+.s2 { --bg: var(--yellow); --fg: var(--print); --fg2: #3a3200; }
+.s3 { --bg: var(--blue); --fg: #fff; --fg2: #dfe4ff; }
+.s4 { --bg: var(--paper); --fg: var(--print); --fg2: var(--soft); }
+.scr .btn { padding: 1.1em 1.7em; font-size: 1.05rem; }
+.s1 .btn, .s3 .btn { background: #fff; color: var(--print); }
+.s2 .btn { background: var(--print); color: #fff; }
+.s4 .btn { background: var(--blue); }
+.scr .btn-line { color: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  .s1 .btn:hover, .s3 .btn:hover { background: var(--yellow); }
+  .s2 .btn:hover { background: #2a2a30; }
+  .s4 .btn:hover { background: var(--accent-deep); }
+  .scr .btn-line:hover { color: inherit; opacity: .75; }
+}
+.scr :focus-visible { outline-color: currentColor; }
+
+/* Пример правки на втором экране */
+.fixline { margin-top: calc(var(--cell) * 1.4); font: 600 clamp(1.2rem, 2.6vw, 2rem)/1.3 var(--f-text); max-width: 30ch; }
+.fixline del { text-decoration-thickness: 3px; opacity: .55; }
+.fixline ins { text-decoration: none; background: var(--print); color: var(--yellow); padding: .05em .3em; border-radius: 6px; margin-left: .2em; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: calc(var(--cell) * 1.4) 0 0; }
+.chips a { display: inline-block; text-decoration: none; font: 600 1rem/1 var(--f-text); padding: .8em 1.1em; border: 1.5px solid currentColor; border-radius: 999px; transition: transform .16s var(--ease-out); }
+.chips a:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .chips a:hover { background: #fff; color: var(--blue); border-color: #fff; } }
+
+/* Шапка поверх экранов и точки прогресса */
+.sbar { position: fixed; z-index: 30; top: env(safe-area-inset-top, 0px); left: 0; right: 0; mix-blend-mode: difference; color: #fff; pointer-events: none; }
+.sbar-in { width: min(100% - 40px, 1040px); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.sbar a, .sbar button { pointer-events: auto; }
+.sbar .plate, .sbar .plate b { color: #fff; }
+.sbar .langs { border-color: #fff; }
+.sbar .langs button { color: #fff; }
+.sbar .langs button[aria-pressed="true"] { background: #fff; color: #000; }
+.dots { position: fixed; z-index: 30; right: max(14px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: grid; gap: 4px; mix-blend-mode: difference; }
+.dots a { width: 24px; height: 24px; display: grid; place-items: center; }
+.dots a::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid #fff; transition: transform .2s var(--ease-out), background-color .2s ease; }
+.dots a[aria-current]::before { background: #fff; transform: scale(1.35); }
+
+/* Выход строк на экран: по очереди, только при включённом JS и разрешённой анимации */
+@media (prefers-reduced-motion: no-preference) {
+  .js .scr .rise { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js .scr.in .rise { opacity: 1; transform: none; }
+}
+@media (max-width: 860px) {
+  .scr { padding-block: calc(var(--cell) * 4) calc(var(--cell) * 2.5); }
+  .dots { display: none; }
+}

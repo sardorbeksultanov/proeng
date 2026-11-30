@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProENG — IELTS один на один в Ташкенте</title>
+  <meta name="description" content="ProENG: индивидуальная подготовка к IELTS в Ташкенте, бесплатные статьи и mock-тесты онлайн.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Golos+Text:wght@400;600;700&family=Marck+Script&family=Sofia+Sans+Extra+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main class="page">
+    <div class="wrap">
+
+      <section class="sec hero" id="hero">
+        <h1 data-i18n="hero_h1"></h1>
+        <p class="lead" data-i18n="hero_lead"></p>
+
+        <div class="demo" id="demo">
+          <div class="marg hero-mark" id="hero-mark"></div>
+          <div class="demo-head">
+            <span class="hand-ink" data-i18n="demo_label"></span>
+            <div class="seg" role="group">
+              <button type="button" id="seg-before" data-v="before" aria-pressed="true" data-i18n="demo_before"></button>
+              <button type="button" id="seg-after" data-v="after" aria-pressed="false" data-i18n="demo_after"></button>
+            </div>
+          </div>
+          <p class="essay-ink" id="demo-text" lang="en"></p>
+          <ol class="notes" id="demo-notes"></ol>
+          <p class="demo-caption" data-i18n="demo_caption"></p>
+          <div class="actions">
+            <a class="btn" id="hero-cta" href="#contact"></a>
+            <a class="btn-line" id="hero-test" href="tests.html"></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="toc">
+          <a class="row" href="blog.html">
+            <span class="marg" data-i18n="free"></span>
+            <span class="row-title" data-i18n="toc_articles_h"></span><p data-i18n="toc_articles_p"></p><span class="btn-line row-go"></span>
+          </a>
+          <a class="row" href="tests.html">
+            <span class="marg" data-i18n="free"></span>
+            <span class="row-title" data-i18n="toc_tests_h"></span><p data-i18n="toc_tests_p"></p><span class="btn-line row-go"></span>
+          </a>
+          <a class="row" href="#contact">
+            <span class="row-title" data-i18n="toc_lessons_h"></span><p data-i18n="toc_lessons_p"></p><span class="btn-line row-go"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><h2 data-i18n="latest_h"></h2><a class="btn-line" id="all-articles" href="blog.html"></a></div>
+        <div class="entries" id="latest"></div>
+      </section>
+
+      <section class="sec">
+        <h2 data-i18n="tests_h"></h2>
+        <div id="tests"></div>
+      </section>
+
+      <section class="sec" id="about">
+        <h2 data-i18n="about_h"></h2>
+        <div class="about">
+          <div class="photo" id="photo"></div>
+          <div class="about-text">
+            <p class="about-name" id="t-name"></p>
+            <p class="about-role" id="t-role"></p>
+            <div id="t-bio"></div>
+            <ul class="facts" id="t-facts"></ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <section class="back" id="contact">
+    <div class="wrap back-in">
+      <div>
+        <h2 data-i18n="back_h"></h2>
+        <p data-i18n="back_p"></p>
+        <div class="contact-list" id="contacts"></div>
+        <ul class="incl" id="incl"></ul>
+      </div>
+      <div class="bandcard">
+        <h3 data-i18n="band_h"></h3>
+        <table>
+          <thead><tr><th data-i18n="th_correct"></th><th data-i18n="th_band"></th></tr></thead>
+          <tbody id="bands"></tbody>
+        </table>
+        <p data-i18n="band_note"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const C = window.PROENG, T = C.teacher, e = PE.esc, I = PE.ICON, $ = (id) => document.getElementById(id);
+
+      // --- Первый экран: абзац ученика и пометки преподавателя ---
+      const mark = (n, cls, text, fix) => `<span class="m ${cls}" tabindex="0" data-n="${n}" style="--i:${n - 1}">${fix ? `<span class="fix">${fix}</span>` : ""}${text}<sup>${n}</sup></span>`;
+      const BEFORE = `The pie charts ${mark(1, "strike", "shows", "show")} ${mark(2, "wavy", "the proportion of energy used by households")} in 2000 and 2020. Heating was the ${mark(3, "strike", "most biggest", "largest")} part in both years. ${mark(4, "strike", "I think people use more devices now,")} so electronic devices ${mark(5, "under", "increased a lot", "from 8% to 30%")}.`;
+      const AFTER = "The two pie charts compare how households in one country consumed energy in 2000 and 2020. Heating accounted for the largest share in both years, although it fell from 48% to 35%. By contrast, the share used by electronic devices rose sharply, from 8% to 30%.";
+      const demo = $("demo"), text = $("demo-text"), notes = $("demo-notes"), hm = $("hero-mark");
+      function show(v) {
+        const before = v === "before";
+        $("seg-before").setAttribute("aria-pressed", before); $("seg-after").setAttribute("aria-pressed", !before);
+        text.innerHTML = before ? BEFORE : e(AFTER);
+        notes.innerHTML = before
+          ? [1, 2, 3, 4, 5].map((n) => `<li data-n="${n}" style="--i:${n - 1}"><b>${n}</b>${e(t("demo_n" + n))}</li>`).join("")
+          : `<li style="--i:0">${I.tick} ${e(t("demo_after_note"))}</li>`;
+        hm.innerHTML = before ? e(t("mark_before")) : `${I.tick}${e(t("mark_after"))}`;
+      }
+      const link = (n, on) => demo.querySelectorAll(`[data-n="${n}"]`).forEach((el) => el.classList.toggle("on", on));
+      ["mouseover", "focusin"].forEach((ev) => demo.addEventListener(ev, (x) => { const el = x.target.closest("[data-n]"); if (el) link(el.dataset.n, true); }));
+      ["mouseout", "focusout"].forEach((ev) => demo.addEventListener(ev, (x) => { const el = x.target.closest("[data-n]"); if (el) link(el.dataset.n, false); }));
+      demo.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { $("hero").classList.remove("anim"); show(b.dataset.v); }));
+      show("before");
+      $("hero").classList.add("anim");
+
+      $("hero-cta").innerHTML = `${e(t("cta_write"))} ${I.arrow}`; $("hero-cta").href = PE.contactUrl();
+      $("hero-test").innerHTML = `${e(t("cta_test"))} ${I.arrow}`;
+      $("all-articles").innerHTML = `${e(t("all_articles"))} ${I.arrow}`;
+      document.querySelectorAll(".row-go").forEach((el) => (el.innerHTML = `${e(t("open"))} ${I.arrow}`));
+
+      // --- Обо мне ---
+      $("photo").innerHTML = `<i></i><i></i><i></i><i></i>` + (T.photo ? `<img src="${e(T.photo)}" alt="${e(L(T.name))}">` : `<div class="photo-empty">${e(t("photo_slot"))}</div>`);
+      $("t-name").textContent = L(T.name);
+      $("t-role").textContent = L(T.role) + (T.ielts ? ` · IELTS ${T.ielts}` : "");
+      $("t-bio").innerHTML = L(T.bio).map((p) => `<p>${e(p)}</p>`).join("");
+      $("t-facts").innerHTML = L(T.facts).map((f) => `<li>${I.tick}<span>${e(f)}</span></li>`).join("");
+
+      // --- Задняя обложка ---
+      $("incl").innerHTML = [1, 2, 3].map((n) => `<li>${I.tick}<span>${e(t("incl_" + n))}</span></li>`).join("");
+      const cs = [];
+      if (C.telegram) cs.push(`<a class="btn" href="https://t.me/${e(C.telegram)}">Telegram: @${e(C.telegram)} ${I.arrow}</a>`);
+      if (C.phone) cs.push(`<a class="btn btn-paper" href="tel:${e(C.phone.replace(/[^+\d]/g, ""))}">${e(C.phone)}</a>`);
+      if (C.instagram) cs.push(`<a class="btn btn-paper" href="https://instagram.com/${e(C.instagram)}">Instagram</a>`);
+      $("contacts").innerHTML = cs.join("") || `<p>${e(t("contacts_empty"))}</p>`;
+      $("bands").innerHTML = [["39–40", "9.0"], ["37–38", "8.5"], ["35–36", "8.0"], ["33–34", "7.5"], ["30–32", "7.0"], ["27–29", "6.5"], ["23–26", "6.0"], ["19–22", "5.5"], ["15–18", "5.0"]]
+        .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+
+      // --- Данные ---
+      PE.getJSON("content/articles.json").then((list) => {
+        list.sort((a, b) => b.date.localeCompare(a.date));
+        $("latest").innerHTML = list.slice(0, 3).map(PE.entry).join("");
+      }).catch(() => ($("latest").innerHTML = `<p class="empty">${e(t("load_fail"))}</p>`));
+      PE.getJSON("content/tests.json").then((list) => ($("tests").innerHTML = PE.testsTable(list)))
+        .catch(() => ($("tests").innerHTML = `<p class="empty">${e(t("load_fail"))}</p>`));
+    });
+  </script>
+</body>
+</html>

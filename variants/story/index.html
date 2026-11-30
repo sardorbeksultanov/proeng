@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ProENG — IELTS один на один в Ташкенте</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/clean.css">
+  <link rel="stylesheet" href="css/variant.css">
+</head>
+<body class="story" data-page="home">
+  <header class="sbar"><div class="sbar-in">
+    <a class="plate" href="#s1" aria-label="ProENG">Pro<b>ENG</b></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div></header>
+  <nav class="dots" id="dots" aria-label="ProENG"></nav>
+
+  <main>
+    <section class="scr s1" id="s1"><div class="scr-in">
+      <h1 class="rise" data-i18n="s1_h"></h1>
+      <p class="rise" style="--i:1" data-i18n="s1_p"></p>
+      <div class="actions rise" style="--i:2"><a class="btn" href="#s2" data-next></a></div>
+    </div></section>
+
+    <section class="scr s2" id="s2"><div class="scr-in">
+      <h2 class="rise" data-i18n="s2_h"></h2>
+      <p class="fixline rise" style="--i:1" lang="en">Heating was the <del>most biggest</del><ins>largest</ins> part in both years.</p>
+      <p class="rise" style="--i:2" data-i18n="s2_p"></p>
+      <div class="actions rise" style="--i:3"><a class="btn" href="#s3" data-next></a></div>
+    </div></section>
+
+    <section class="scr s3" id="s3"><div class="scr-in">
+      <h2 class="rise" data-i18n="s3_h"></h2>
+      <p class="rise" style="--i:1" data-i18n="s3_p"></p>
+      <ul class="chips rise" style="--i:2" id="chips"></ul>
+      <div class="actions rise" style="--i:3"><a class="btn" id="go-tests" href="tests.html"></a><a class="btn-line" id="go-articles" href="blog.html"></a></div>
+    </div></section>
+
+    <section class="scr s4" id="s4"><div class="scr-in">
+      <h2 class="rise" data-i18n="s4_h"></h2>
+      <p class="rise" style="--i:1" data-i18n="back_p"></p>
+      <div class="actions rise" style="--i:2"><a class="btn" id="hero-cta" href="#contact"></a><a class="btn-line" id="go-about" href="#about"></a></div>
+    </div></section>
+
+    <div class="page"><div class="wrap">
+      <section class="sec">
+        <div class="sec-head"><h2 data-i18n="latest_h"></h2><a class="btn-line" id="all-articles" href="blog.html"></a></div>
+        <div class="entries" id="latest"></div>
+      </section>
+      <section class="sec" id="about">
+        <h2 data-i18n="about_h"></h2>
+        <div class="about">
+          <div class="photo" id="photo"></div>
+          <div class="about-text">
+            <p class="about-name" id="t-name"></p>
+            <p class="about-role" id="t-role"></p>
+            <div id="t-bio"></div>
+            <ul class="facts" id="t-facts"></ul>
+          </div>
+        </div>
+      </section>
+    </div></div>
+  </main>
+
+  <section class="back" id="contact">
+    <div class="wrap back-in">
+      <div>
+        <h2 data-i18n="back_h"></h2>
+        <p data-i18n="back_p"></p>
+        <div class="contact-list" id="contacts"></div>
+        <ul class="incl" id="incl"></ul>
+      </div>
+      <div class="bandcard">
+        <h3 data-i18n="band_h"></h3>
+        <table>
+          <thead><tr><th data-i18n="th_correct"></th><th data-i18n="th_band"></th></tr></thead>
+          <tbody id="bands"></tbody>
+        </table>
+        <p data-i18n="band_note"></p>
+      </div>
+    </div>
+  </section>
+  <footer id="site-footer"></footer>
+
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>

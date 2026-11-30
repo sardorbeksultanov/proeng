@@ -1,0 +1,54 @@
+/* Вариант «Живая проверка»: главная как редактор, в котором посетитель принимает правки преподавателя. */
+:root {
+  --paper: #f5f6f8; --white: #fff; --rule: #e9ebef; --rule-strong: #d3d7de;
+  --print: #0f1720; --soft: #525d6c; --accent: #1d4ed8; --accent-deep: #173fae;
+  --ok: #0f7b4f; --no: #b42318;
+  --f-stamp: "Golos Text", system-ui, sans-serif; --f-text: "Golos Text", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  --cell: 26px; --radius: 10px;
+}
+h1 { max-width: 20ch; font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+.hero { padding-block: calc(var(--cell) * 2.5) calc(var(--cell) * 3); }
+.hero .lead { margin-top: var(--cell); }
+
+.editor { margin-top: calc(var(--cell) * 1.6); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.doc { background: var(--white); border: 1px solid var(--rule-strong); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 32, .05), 0 12px 32px rgba(15, 23, 32, .07); overflow: hidden; }
+.doc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--rule); font: 500 .8rem/1 var(--f-mono); color: var(--soft); }
+.doc-bar b { font-weight: 500; color: var(--print); font-variant-numeric: tabular-nums; }
+.doc-text { padding: clamp(20px, 3vw, 34px); font-size: 1.3rem; line-height: 1.75; }
+.sg { border-radius: 4px; transition: background-color .2s ease; }
+.sg.pending { background: rgba(29, 78, 216, .09); cursor: pointer; }
+.sg.pending del { color: var(--no); text-decoration-thickness: 1.5px; }
+.sg.pending ins { color: var(--ok); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; font-weight: 600; margin-left: .25em; }
+.sg.pending.on, .sug.on { background: rgba(29, 78, 216, .2); }
+.sg.ok { background: rgba(15, 123, 79, .13); animation: settle 1.2s ease forwards; }
+@keyframes settle { to { background: transparent; } }
+.doc-foot { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 14px 18px; border-top: 1px solid var(--rule); font-size: .88rem; color: var(--soft); }
+.doc-foot .btn { margin-left: auto; }
+
+.sugs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sug { display: grid; grid-template-rows: 1fr; background: var(--white); border: 1px solid var(--rule-strong); border-radius: 12px; transition: grid-template-rows .22s var(--ease-out), opacity .18s ease, margin .22s var(--ease-out), border-color .2s ease, background-color .2s ease; }
+.sug > div { overflow: hidden; min-height: 0; }
+.sug-in { padding: 14px 16px; }
+.sug.gone { grid-template-rows: 0fr; opacity: 0; margin-bottom: -10px; border-color: transparent; pointer-events: none; }
+.sug-diff { font-weight: 600; line-height: 1.4; }
+.sug-diff del { color: var(--no); font-weight: 400; }
+.sug-diff ins { color: var(--ok); text-decoration: none; }
+.sug-note { margin-top: 6px; font-size: .92rem; color: var(--soft); }
+.sug-act { display: flex; gap: 8px; margin-top: 12px; }
+.sug-act button { font: 600 .86rem/1 var(--f-text); padding: .7em 1em; border-radius: 8px; border: 1px solid var(--rule-strong); background: var(--white); color: var(--print); cursor: pointer; transition: background-color .15s ease, transform .16s var(--ease-out); }
+.sug-act button:active { transform: scale(.97); }
+.sug-act .yes { background: var(--print); border-color: var(--print); color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .sug-act button:hover { background: var(--rule); }
+  .sug-act .yes:hover { background: #26313f; }
+}
+.done { background: var(--white); border: 1px solid var(--rule-strong); border-radius: 12px; padding: 18px; }
+.done p { font-weight: 600; margin-bottom: 14px; }
+.done .actions { margin: 0; gap: 12px 20px; }
+
+@media (max-width: 860px) {
+  .editor { grid-template-columns: minmax(0, 1fr); }
+  .doc-text { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sug, .sg { transition: none; animation: none; } }

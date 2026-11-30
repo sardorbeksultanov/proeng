@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ProENG — IELTS один на один в Ташкенте</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/clean.css">
+  <link rel="stylesheet" href="css/variant.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main class="page">
+    <div class="wrap">
+      <section class="hero">
+        <div>
+          <h1 data-i18n="q_h1"></h1>
+          <p class="lead" data-i18n="q_lead"></p>
+          <div class="actions">
+            <a class="btn" id="hero-cta" href="#contact"></a>
+            <a class="btn-line" id="hero-test" href="tests.html"></a>
+          </div>
+        </div>
+        <div class="try" id="try">
+          <p class="try-label" data-i18n="q_try"></p>
+          <p class="try-passage" lang="en">Today the workshop produces paper in limited quantities, mostly for artists, restorers of old manuscripts and visitors, who can watch every stage of the work.</p>
+          <p class="try-st" lang="en">The workshop sells most of its paper abroad.</p>
+          <div class="try-opts" role="group" aria-label="TRUE / FALSE / NOT GIVEN">
+            <button type="button" data-a="TRUE">TRUE</button>
+            <button type="button" data-a="FALSE">FALSE</button>
+            <button type="button" data-a="NOT GIVEN">NOT GIVEN</button>
+          </div>
+          <div class="try-res" id="try-res" hidden aria-live="polite">
+            <p><strong id="try-verdict"></strong> <span data-i18n="q_explain"></span></p>
+            <a class="btn-line" id="try-more" href="test.html#reading-demo-1"></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><h2 data-i18n="latest_h"></h2><a class="btn-line" id="all-articles" href="blog.html"></a></div>
+        <div class="entries" id="latest"></div>
+      </section>
+
+      <section class="sec">
+        <h2 data-i18n="tests_h"></h2>
+        <div id="tests"></div>
+      </section>
+
+      <section class="sec" id="about">
+        <h2 data-i18n="about_h"></h2>
+        <div class="about">
+          <div class="photo" id="photo"></div>
+          <div class="about-text">
+            <p class="about-name" id="t-name"></p>
+            <p class="about-role" id="t-role"></p>
+            <div id="t-bio"></div>
+            <ul class="facts" id="t-facts"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="back" id="contact">
+    <div class="wrap back-in">
+      <div>
+        <h2 data-i18n="back_h"></h2>
+        <p data-i18n="back_p"></p>
+        <div class="contact-list" id="contacts"></div>
+        <ul class="incl" id="incl"></ul>
+      </div>
+      <div class="bandcard">
+        <h3 data-i18n="band_h"></h3>
+        <table>
+          <thead><tr><th data-i18n="th_correct"></th><th data-i18n="th_band"></th></tr></thead>
+          <tbody id="bands"></tbody>
+        </table>
+        <p data-i18n="band_note"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/landing.js"></script>
+  <script src="js/hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProENG — IELTS один на один в Ташкенте</title>
+  <meta name="description" content="ProENG: индивидуальная подготовка к IELTS в Ташкенте, бесплатные статьи и mock-тесты онлайн.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Jost:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/metro.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main class="page">
+    <div class="wrap">
+      <section class="sec hero">
+        <h1 data-i18n="m_h1"></h1>
+        <p class="lead" data-i18n="m_lead"></p>
+
+        <div class="planner">
+          <form class="pl-form" id="pl-form">
+            <label for="pl-from"><span data-i18n="m_from"></span><select id="pl-from"></select></label>
+            <label for="pl-to"><span data-i18n="m_to"></span><select id="pl-to"></select></label>
+            <label for="pl-date"><span data-i18n="m_date"></span><input id="pl-date" type="date"></label>
+          </form>
+          <ol class="track" id="track"></ol>
+          <div class="pl-out">
+            <p class="pl-sum" id="pl-sum" aria-live="polite"></p>
+            <button type="button" class="btn" id="pl-send"></button>
+            <a class="btn-line" id="hero-test" href="tests.html"></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 data-i18n="map_h"></h2>
+        <div class="map" id="map"></div>
+      </section>
+    </div>
+  </main>
+
+  <section class="field" style="--line:var(--red)">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="lh" data-i18n="latest_h"></h2><a class="btn-line" id="all-articles" href="blog.html"></a></div>
+      <div class="entries" id="latest"></div>
+    </div>
+  </section>
+
+  <section class="field" style="--line:var(--blue)">
+    <div class="wrap">
+      <h2 class="lh" data-i18n="tests_h" style="margin-bottom:var(--cell)"></h2>
+      <div id="tests"></div>
+    </div>
+  </section>
+
+  <div class="page">
+    <div class="wrap">
+      <section class="sec" id="about" style="--line:var(--green)">
+        <h2 class="lh" data-i18n="about_h"></h2>
+        <div class="about">
+          <div class="photo" id="photo"></div>
+          <div class="about-text">
+            <p class="about-name" id="t-name"></p>
+            <p class="about-role" id="t-role"></p>
+            <div id="t-bio"></div>
+            <ul class="facts" id="t-facts"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="back" id="contact">
+    <div class="wrap back-in">
+      <div>
+        <h2 data-i18n="back_h"></h2>
+        <p data-i18n="back_p"></p>
+        <div class="contact-list" id="contacts"></div>
+        <ul class="incl" id="incl"></ul>
+      </div>
+      <div class="bandcard">
+        <h3 data-i18n="band_h"></h3>
+        <table>
+          <thead><tr><th data-i18n="th_correct"></th><th data-i18n="th_band"></th></tr></thead>
+          <tbody id="bands"></tbody>
+        </table>
+        <p data-i18n="band_note"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const C = window.PROENG, T = C.teacher, e = PE.esc, I = PE.ICON, $ = (id) => document.getElementById(id);
+
+      // --- Маршрут: балл сейчас → нужный балл ---
+      const BANDS = []; for (let b = 4; b <= 9; b += 0.5) BANDS.push(b);
+      const from = $("pl-from"), to = $("pl-to"), date = $("pl-date"), track = $("track");
+      const opt = (b) => `<option value="${b}">${b.toFixed(1)}</option>`;
+      from.innerHTML = BANDS.slice(0, -1).map(opt).join(""); to.innerHTML = BANDS.slice(1).map(opt).join("");
+      from.value = 5.5; to.value = 7;
+      date.min = new Date().toISOString().slice(0, 10);
+      track.innerHTML = BANDS.map((b) => `<li data-b="${b}"><button type="button" aria-label="${b.toFixed(1)}"></button><span>${b.toFixed(1)}</span></li>`).join("");
+      function draw() {
+        let a = +from.value, b = +to.value;
+        if (b <= a) { b = a + 0.5; to.value = b; }
+        track.querySelectorAll("li").forEach((li) => {
+          const v = +li.dataset.b, old = li.querySelector("em"); if (old) old.remove();
+          li.classList.toggle("in", v >= a && v <= b); li.classList.toggle("sg", v >= a && v < b); li.classList.toggle("end", v === a || v === b);
+          if (v === a || v === b) li.insertAdjacentHTML("afterbegin", `<em>${e(t(v === a ? "m_now" : "m_goal"))}</em>`);
+        });
+        const n = Math.round((b - a) / 0.5);
+        let s = `<b>${a.toFixed(1)} → ${b.toFixed(1)}</b>${e(t("m_sum", { n }))}`;
+        if (date.value) { const w = Math.max(0, Math.round((new Date(date.value) - new Date()) / 6048e5)); s += ` · ${e(t("m_weeks", { w }))}`; }
+        $("pl-sum").innerHTML = s;
+      }
+      [from, to, date].forEach((el) => el.addEventListener("input", draw));
+      track.addEventListener("click", (ev) => {
+        const li = ev.target.closest("li"); if (!li) return;
+        const v = +li.dataset.b;
+        if (v > +from.value) to.value = v; else if (v < 9) from.value = v;
+        draw();
+      });
+      draw();
+      const send = $("pl-send"); send.innerHTML = `${e(t("m_send"))} ${I.arrow}`;
+      send.onclick = async () => {
+        const msg = t("m_msg", { a: (+from.value).toFixed(1), b: (+to.value).toFixed(1), d: date.value ? date.value.split("-").reverse().join(".") : t("m_nodate") });
+        if (C.telegram) { location.href = `https://t.me/${C.telegram}?text=${encodeURIComponent(msg)}`; return; }
+        try { await navigator.clipboard.writeText(msg); } catch (err) {}
+        send.textContent = t("m_copied"); location.hash = "contact";
+      };
+      $("hero-test").innerHTML = `${e(t("cta_test"))} ${I.arrow}`;
+      $("all-articles").innerHTML = `${e(t("all_articles"))} ${I.arrow}`;
+
+      // --- Схема линий ---
+      const stops = (items) => `<ol class="mstops">${items.map((s) => `<li><a href="${s.href}"><i></i><span>${e(s.label)}</span></a></li>`).join("")}</ol>`;
+      const line = (color, name, href, items) => `<div class="mline" style="--line:var(--${color})"><a class="mname" href="${href}">${e(name)}</a>${stops(items)}</div>`;
+      Promise.all([PE.getJSON("content/articles.json"), PE.getJSON("content/tests.json")]).then(([arts, tests]) => {
+        arts.sort((a, b) => b.date.localeCompare(a.date));
+        $("map").innerHTML =
+          line("red", t("toc_articles_h"), "blog.html", arts.slice(0, 4).map((a) => ({ href: `article.html#${encodeURIComponent(a.id)}`, label: L(a.title) }))) +
+          line("blue", t("toc_tests_h"), "tests.html", tests.map((x) => ({ href: `test.html#${encodeURIComponent(x.id)}`, label: x.title }))) +
+          line("green", t("toc_lessons_h"), "#contact", [1, 2, 3, 4, 5].map((n) => ({ href: "#contact", label: t("ln_" + n) })));
+        $("latest").innerHTML = arts.slice(0, 3).map(PE.entry).join("");
+        $("tests").innerHTML = PE.testsTable(tests);
+      }).catch(() => ($("map").innerHTML = `<p class="empty">${e(t("load_fail"))}</p>`));
+
+      // --- Обо мне ---
+      $("photo").innerHTML = T.photo ? `<img src="${e(T.photo)}" alt="${e(L(T.name))}">` : `<div class="photo-empty">${e(t("photo_slot"))}</div>`;
+      $("t-name").textContent = L(T.name);
+      $("t-role").textContent = L(T.role) + (T.ielts ? ` · IELTS ${T.ielts}` : "");
+      $("t-bio").innerHTML = L(T.bio).map((p) => `<p>${e(p)}</p>`).join("");
+      $("t-facts").innerHTML = L(T.facts).map((f) => `<li>${I.tick}<span>${e(f)}</span></li>`).join("");
+
+      // --- Запись ---
+      $("incl").innerHTML = [1, 2, 3].map((n) => `<li>${I.tick}<span>${e(t("incl_" + n))}</span></li>`).join("");
+      const cs = [];
+      if (C.telegram) cs.push(`<a class="btn" href="https://t.me/${e(C.telegram)}">Telegram: @${e(C.telegram)} ${I.arrow}</a>`);
+      if (C.phone) cs.push(`<a class="btn btn-paper" href="tel:${e(C.phone.replace(/[^+\d]/g, ""))}">${e(C.phone)}</a>`);
+      if (C.instagram) cs.push(`<a class="btn btn-paper" href="https://instagram.com/${e(C.instagram)}">Instagram</a>`);
+      $("contacts").innerHTML = cs.join("") || `<p>${e(t("contacts_empty"))}</p>`;
+      $("bands").innerHTML = [["39–40", "9.0"], ["37–38", "8.5"], ["35–36", "8.0"], ["33–34", "7.5"], ["30–32", "7.0"], ["27–29", "6.5"], ["23–26", "6.0"], ["19–22", "5.5"], ["15–18", "5.0"]]
+        .map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+    });
+  </script>
+</body>
+</html>

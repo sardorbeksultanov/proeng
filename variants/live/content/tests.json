@@ -1,0 +1,37 @@
+[
+  {
+    "id": "reading-demo-1",
+    "title": "Academic Reading: Full Test 1",
+    "type": "reading",
+    "duration": 60,
+    "questions": 40,
+    "description": {
+      "ru": "Полный тест: 3 текста и 40 вопросов. True/False/Not Given, Matching headings, Yes/No/Not Given, multiple choice, заполнение пропусков.",
+      "uz": "To‘liq test: 3 ta matn va 40 ta savol. True/False/Not Given, Matching headings, Yes/No/Not Given, multiple choice, bo‘sh joylarni to‘ldirish.",
+      "en": "A full test: 3 passages and 40 questions. True/False/Not Given, matching headings, Yes/No/Not Given, multiple choice, gap fill."
+    }
+  },
+  {
+    "id": "listening-demo-1",
+    "title": "Listening: Library Introduction",
+    "type": "listening",
+    "duration": 8,
+    "questions": 7,
+    "description": {
+      "ru": "Короткий монолог в стиле Part 2: заполнение пропусков и multiple choice.",
+      "uz": "Part 2 uslubidagi qisqa monolog: bo‘sh joylarni to‘ldirish va multiple choice.",
+      "en": "A short Part 2 style monologue: gap fill and multiple choice."
+    }
+  },
+  {
+    "id": "writing-demo-1",
+    "title": "Writing: Task 1 (Pie charts) + Task 2",
+    "type": "writing",
+    "duration": 60,
+    "description": {
+      "ru": "Полный Writing: описание двух pie charts и эссе. Таймер на 60 минут и счётчик слов.",
+      "uz": "To‘liq Writing: ikkita pie chart tavsifi va insho. 60 daqiqalik taymer va so‘z hisoblagichi.",
+      "en": "A full Writing paper: two pie charts to describe and an essay. A 60-minute timer and a word counter."
+    }
+  }
+]
