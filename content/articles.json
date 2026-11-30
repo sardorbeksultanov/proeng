@@ -1,5 +1,22 @@
 [
   {
+    "id": "task-response",
+    "category": "Writing",
+    "date": "2026-11-30",
+    "readTime": 6,
+    "file": "task-response.md",
+    "title": {
+      "ru": "Task Response: как отвечать на вопрос в Writing Task 2",
+      "uz": "Task Response: Writing Task 2 da savolga qanday javob berish kerak",
+      "en": "Task Response: how to answer the question in Writing Task 2"
+    },
+    "excerpt": {
+      "ru": "Чем эссе на 7 отличается от эссе на 6: все части вопроса, ясное мнение и раскрытые идеи. С примерами и чек-листом.",
+      "uz": "7 ballik insho 6 ballikdan nimasi bilan farq qiladi: savolning barcha qismlari, aniq fikr va ochilgan g‘oyalar. Misollar va chek-list bilan.",
+      "en": "What separates a band 7 essay from a band 6: every part of the question, a clear opinion and developed ideas. With examples and a checklist."
+    }
+  },
+  {
     "id": "pie-chart-task-1",
     "category": "Writing",
     "date": "2026-11-17",
